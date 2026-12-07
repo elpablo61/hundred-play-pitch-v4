@@ -1,5 +1,6 @@
-// Finisher: this script writes the game pitch ("Spin Cycle Confessions")
-// to entry.txt inside the output directory given by MAKEFUN_OUTPUT_DIR.
+// Finisher: this script emits the "Spin Cycle Confessions" pitch as a
+// plain-text file named entry.txt, placed inside the directory given by
+// the MAKEFUN_OUTPUT_DIR environment variable (falling back to /output).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -11,7 +12,8 @@ Every night the machines cough up a different stranger's laundry, the notes shuf
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
 // The pitch lives in entry.txt; bail out rather than writing an empty file.
-if (ENTRY.length === 0) throw new Error("ENTRY is empty, refusing to write");
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
-console.log(`wrote ${ENTRY.length} chars to ${join(outDir, "entry.txt")}`);
+if (ENTRY.length === 0) throw new Error(`ENTRY is empty, refusing to write ${outPath}`);
+writeFileSync(outPath, ENTRY, "utf8");
+console.log(`wrote ${ENTRY.length} chars to ${outPath}`);
